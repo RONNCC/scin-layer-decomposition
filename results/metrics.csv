@@ -1,0 +1,17 @@
+image_id,monk_tone,condition,method,foreground_layers,foreground_coverage_pct,click_in_foreground,mae_0_255,psnr_db
+-4269285436456284452,1,Allergic contact dermatitis,layerd,0,0.0,False,0.0,inf
+-4269285436456284452,1,Allergic contact dermatitis,sam2+lama,1,13.65,True,0.476,42.31
+267232830417622013,2,Eczema,layerd,0,0.0,False,0.0,inf
+267232830417622013,2,Eczema,sam2+lama,1,1.21,True,0.012,59.01
+-6385477427467728982,3,Psoriasis,layerd,0,0.0,False,0.0,inf
+-6385477427467728982,3,Psoriasis,sam2+lama,1,2.35,True,0.045,48.9
+-2501276899066320508,4,Contact dermatitis,layerd,1,38.33,True,0.081,46.68
+-2501276899066320508,4,Contact dermatitis,sam2+lama,1,3.35,True,0.056,50.94
+5148079795250065628,4,Molluscum contagiosum,layerd,0,0.0,False,0.0,inf
+5148079795250065628,4,Molluscum contagiosum,sam2+lama,1,0.17,True,0.006,60.58
+1109308801959738278,5,Vasculitis of the skin,layerd,0,0.0,False,0.0,inf
+1109308801959738278,5,Vasculitis of the skin,sam2+lama,1,4.91,True,0.041,53.77
+-3536892141642532312,6,Actinic keratosis,layerd,0,0.0,False,0.0,inf
+-3536892141642532312,6,Actinic keratosis,sam2+lama,1,0.82,True,0.028,52.27
+8678539998879670935,7,Abscess,layerd,1,1.78,False,0.083,39.6
+8678539998879670935,7,Abscess,sam2+lama,1,0.38,True,0.014,57.34
