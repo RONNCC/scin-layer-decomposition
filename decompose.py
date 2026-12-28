@@ -7,12 +7,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import torch
-from huggingface_hub import snapshot_download
-from layerd import LayerD
 from PIL import Image, ImageDraw, ImageFont
-from scipy.ndimage import binary_dilation
-from transformers import Sam2Model, Sam2Processor
 
 SCIN = "https://storage.googleapis.com/dx-scin-public-data/dataset/images/"
 LAYERD = ("cyberagent/layerd-birefnet", "679f743cd001fb5d6360e59e8e1904678c5fa734")
@@ -74,6 +69,13 @@ def sheet(rows, columns, path):
 
 
 def main(out):
+    # Imported here so qwen_space.py can reuse the helpers above without the GPU stack.
+    import torch
+    from huggingface_hub import snapshot_download
+    from layerd import LayerD
+    from scipy.ndimage import binary_dilation
+    from transformers import Sam2Model, Sam2Processor
+
     red = Image.new("RGB", (8, 8), "red")
     assert error(red, composite([red]))[0] == 0 and error(red, Image.new("RGB", (8, 8)))[0] == 85
 

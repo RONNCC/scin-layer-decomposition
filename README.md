@@ -1,11 +1,16 @@
 # Layer decomposition of SCIN skin photos: first results
 
 A small experiment: can image layer decomposition split a skin photo into "lesion" and "skin" layers?
-Eight photos from [SCIN](https://github.com/google-research-datasets/scin), one GPU job, no tuning.
+Photos from [SCIN](https://github.com/google-research-datasets/scin), default settings, no tuning.
+LayerD and a baseline ran on 8 photos. **Qwen-Image-Layered ran on only 1 so far**, on a hosted demo (free quota).
 This is not a medical tool, and no clinician has reviewed the outputs.
 
 ## Verdict
 
+- **Qwen-Image-Layered: no, on the one image run.** It did not separate the molluscum bump from the skin. It returned a flat
+  grey backing, the lower skin with the bump, an upper strip of skin and a few hairs. The recomposite also **adds hairs that are not
+  in the photo**, including a long one. One image and one seed say little about the model, but invented detail is a real
+  risk for medical photos.
 - **LayerD: no.** It did not separate lesion from skin in any of the 8 images. It returned no foreground layer for 6.
   On one it peeled off the whole arm, rash included. On another it peeled off only the black privacy boxes.
   That fits a model trained on graphic designs.
@@ -18,6 +23,13 @@ This is not a medical tool, and no clinician has reviewed the outputs.
 - There are no ground-truth lesion masks here, so there is no segmentation score.
 
 ## Results
+
+Qwen-Image-Layered (hosted demo, 1 of 8 images; layer 1 is the bottom):
+
+![Qwen-Image-Layered contact sheet](results/contact_qwen.jpg)
+
+MAE 3.18, PSNR 35.2 dB, against the photo resized to the model's 544x736 output
+([results/metrics_qwen.csv](results/metrics_qwen.csv)). Not directly comparable with the table below, which is at full size.
 
 LayerD (automatic):
 
@@ -48,6 +60,13 @@ The baseline's foreground is original pixels, so its only error is the inpainted
 
 ## Method
 
+- **[Qwen-Image-Layered](https://huggingface.co/Qwen/Qwen-Image-Layered)** (Apache-2.0): run on a hosted Hugging Face
+  Space, not locally. No weights were downloaded. The [official demo](https://huggingface.co/spaces/Qwen/Qwen-Image-Layered)
+  refused a free account (`The requested GPU duration (360s) is larger than the maximum allowed`), so this used the public
+  community demo [`gabrielkwan/qwen-image-layered-demo`](https://huggingface.co/spaces/gabrielkwan/qwen-image-layered-demo)
+  (revision `084be4a`). It **quantizes the transformer to int8**, so results may differ from the full-precision model.
+  Settings: 4 layers, 50 steps, guidance 4.0, seed 0, automatic English caption.
+  The free daily quota ran out after one image.
 - **[LayerD](https://github.com/CyberAgentAILab/LayerD)** (ICCV 2025), commit `21aef93`, weights
   [`cyberagent/layerd-birefnet`](https://huggingface.co/cyberagent/layerd-birefnet) with LaMa inpainting, default settings,
   up to 3 iterations. Its optional OCR feature is not installed or used.
@@ -72,6 +91,14 @@ sbatch -A <account> -q <qos> -p <partition> run.sbatch
 It installs into a temporary directory, downloads the 8 images and the weights, and writes all layers, both contact
 sheets and `metrics.csv` to `results/`. The recorded run took about 3 minutes on one Quadro RTX 6000
 (torch 2.14.1+cu126, transformers 4.57.6).
+
+The Qwen part needs no GPU, only a free Hugging Face token in `HF_TOKEN`. It sends the photos to the hosted Space,
+skips images that already have layers in `results/`, and stops when the quota runs out. Run it again after the reset:
+
+```bash
+pip install gradio_client pillow numpy pandas
+python qwen_space.py
+```
 
 ## Data licence and attribution
 
